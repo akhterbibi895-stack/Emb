@@ -13,24 +13,24 @@ import type {
 import { getTodayISO, shiftDateISO } from "../utils/clinicLogic";
 
 export const DEFAULT_LOGO_URL =
-  "/assets/aistudio/WhatsApp_Image_2026-12-28_at_11.52.34_PM__2__151d4792.jpeg";
+  "./assets/aistudio/WhatsApp_Image_2026-12-28_at_11.52.34_PM__2__151d4792.jpeg";
 export const WHATSAPP_ICON_URL =
-  "/assets/aistudio/WhatsApp_Image_2026-12-28_at_11.55.29_PM__2__dd3ea405.jpeg";
+  "./assets/aistudio/WhatsApp_Image_2026-12-28_at_11.55.29_PM__2__dd3ea405.jpeg";
 
 // Unified clean Dr. Naveed photo served from /public/assets/clinic/ for safe production & GitHub builds
-export const DEFAULT_DOCTOR_PHOTO_URL = "/assets/clinic/dr-naveed-hero.jpg";
+export const DEFAULT_DOCTOR_PHOTO_URL = "./assets/clinic/dr-naveed-hero.jpg";
 export const DEFAULT_DOCTOR_DESK_URL = DEFAULT_DOCTOR_PHOTO_URL;
-export const SERVICE_CONSULT_ROOM_URL = "/assets/clinic/service-general-consult.jpg";
-export const SERVICE_BP_HOMECARE_URL = "/assets/clinic/service-home-care.jpg";
-export const SERVICE_PHARMACY_URL = "/assets/clinic/service-tests-medicine.jpg";
+export const SERVICE_CONSULT_ROOM_URL = "./assets/clinic/service-general-consult.jpg";
+export const SERVICE_BP_HOMECARE_URL = "./assets/clinic/service-home-care.jpg";
+export const SERVICE_PHARMACY_URL = "./assets/clinic/service-tests-medicine.jpg";
 
 // Reviewer DP portrait avatars
-export const REVIEWER_AVATAR_TARIQ = "/assets/clinic/dp-tariq.jpg";
-export const REVIEWER_AVATAR_AMINA = "/assets/clinic/dp-amina.jpg";
-export const REVIEWER_AVATAR_AKRAM = "/assets/clinic/dp-akram.jpg";
-export const REVIEWER_AVATAR_SADIA = "/assets/clinic/dp-sadia.jpg";
-export const REVIEWER_AVATAR_IMRAN = "/assets/clinic/dp-imran.jpg";
-export const REVIEWER_AVATAR_FARZANA = "/assets/clinic/dp-farzana.jpg";
+export const REVIEWER_AVATAR_TARIQ = "./assets/clinic/dp-tariq.jpg";
+export const REVIEWER_AVATAR_AMINA = "./assets/clinic/dp-amina.jpg";
+export const REVIEWER_AVATAR_AKRAM = "./assets/clinic/dp-akram.jpg";
+export const REVIEWER_AVATAR_SADIA = "./assets/clinic/dp-sadia.jpg";
+export const REVIEWER_AVATAR_IMRAN = "./assets/clinic/dp-imran.jpg";
+export const REVIEWER_AVATAR_FARZANA = "./assets/clinic/dp-farzana.jpg";
 
 // Editable clinic defaults — solo AM Doctor clinic (Dr. Naveed only, no staff members).
 // Never invents MBBS/FCPS degrees.

@@ -197,21 +197,40 @@ export const ClinicProvider: React.FC<{ children: React.ReactNode }> = ({ childr
   const [authToken, setAuthToken] = useState<string | null>(null);
   const [user, setUser] = useState<UserProfile | null>(null);
 
-  const [serverConfig, setServerConfig] = useState<ServerConfigStatus>({
-    geminiConfigured: true,
-    supabaseConfigured: false,
-    supabaseUrl: "",
-    supabasePublishableKey: "",
-    adminEnvConfigured: false,
-    adminClaimed: false,
-    previewMode: true,
+  const [serverConfig, setServerConfig] = useState<ServerConfigStatus>(() => {
+    const viteUrl = (import.meta.env.VITE_SUPABASE_URL || "").trim();
+    const viteKey = (
+      import.meta.env.VITE_SUPABASE_ANON_KEY ||
+      import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY ||
+      ""
+    ).trim();
+    return {
+      geminiConfigured: true,
+      supabaseConfigured: Boolean(viteUrl && viteKey),
+      supabaseUrl: viteUrl,
+      supabasePublishableKey: viteKey,
+      adminEnvConfigured: false,
+      adminClaimed: false,
+      previewMode: true,
+    };
   });
 
   const [clinicSettings, setClinicSettings] = useState<ClinicSettings>(() => {
     try {
       const saved = safeLocalGet(STORAGE_SETTINGS);
       if (saved) {
-        return { ...INITIAL_CLINIC_SETTINGS, ...JSON.parse(saved) };
+        const parsed = JSON.parse(saved) as Partial<ClinicSettings>;
+        const normalizeAsset = (val?: string) =>
+          typeof val === "string" && val.startsWith("/assets/") ? `.${val}` : val;
+        return {
+          ...INITIAL_CLINIC_SETTINGS,
+          ...parsed,
+          logoUrl: normalizeAsset(parsed.logoUrl) || INITIAL_CLINIC_SETTINGS.logoUrl,
+          heroImageUrl:
+            normalizeAsset(parsed.heroImageUrl) || INITIAL_CLINIC_SETTINGS.heroImageUrl,
+          doctorPhotoUrl:
+            normalizeAsset(parsed.doctorPhotoUrl) || INITIAL_CLINIC_SETTINGS.doctorPhotoUrl,
+        };
       }
     } catch {
       // ignore

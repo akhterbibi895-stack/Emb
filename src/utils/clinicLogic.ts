@@ -45,7 +45,7 @@ export function generateNextReceiptNumber(records: FeeRecord[], year = new Date(
 export function sanitizeUrl(raw: string, allowImageDataUrl = false): string {
   const trimmed = (raw || "").trim();
   if (!trimmed) return "";
-  if (trimmed.startsWith("/") && !trimmed.startsWith("//")) {
+  if ((trimmed.startsWith("/") && !trimmed.startsWith("//")) || trimmed.startsWith("./")) {
     return trimmed;
   }
   if (allowImageDataUrl && /^data:image\/(png|jpeg|jpg|webp|gif);base64,[A-Za-z0-9+/=]+$/.test(trimmed)) {

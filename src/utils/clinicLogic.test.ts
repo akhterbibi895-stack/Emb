@@ -132,6 +132,7 @@ test("sanitizeUrl blocks unsafe schemes and supports optional data image urls", 
   assert.equal(sanitizeUrl("data:text/html,hi"), "");
   assert.equal(sanitizeUrl("//evil.com/x.png"), "");
   assert.equal(sanitizeUrl("/assets/logo.png"), "/assets/logo.png");
+  assert.equal(sanitizeUrl("./assets/logo.png"), "./assets/logo.png");
   assert.equal(sanitizeUrl("https://maps.google.com/?q=gunjial"), "https://maps.google.com/?q=gunjial");
   assert.equal(sanitizeUrl("data:image/png;base64,iVBORw0KGgo=", true), "data:image/png;base64,iVBORw0KGgo=");
   assert.equal(sanitizeUrl("data:image/png;base64,iVBORw0KGgo=", false), "");
