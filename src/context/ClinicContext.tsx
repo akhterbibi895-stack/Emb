@@ -291,6 +291,9 @@ export const ClinicProvider: React.FC<{ children: React.ReactNode }> = ({ childr
   const setDeviceView = useCallback((next: DeviceView) => setDeviceViewState(next), []);
 
   const refreshServerConfig = useCallback(async () => {
+    if (typeof window !== "undefined" && window.location.hostname.endsWith(".github.io")) {
+      return;
+    }
     try {
       const res = await fetch("/api/config/status");
       if (res.ok) {
